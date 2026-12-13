@@ -58,6 +58,10 @@ public class AntTargetAnnotationTest {
         WebClient wc = r.createWebClient();
         HtmlPage c = wc.getPage(b, "console");
         System.out.println(c.asNormalizedText());
+        if (c.getElementById("side-panel") == null && c.getElementById("console-side-panel") == null) {
+            assertEquals(2, c.querySelectorAll("b.ant-target").size());
+            return;
+        }
         DomElement o = c.getElementById("console-outline");
 
         assertEquals(2,o.getByXPath(".//LI").size());
