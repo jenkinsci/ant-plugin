@@ -8,6 +8,9 @@
     function loadOutline() {
         if (outline!=null)  return false;   // already loaded
 
+        var panel = document.getElementById("console-side-panel") || document.getElementById("side-panel");
+        if (panel == null) return true;
+
         if (!loading) {
             loading = true;
             fetch(rootURL + "/descriptor/hudson.tasks._ant.AntTargetNote/outline", {
@@ -16,7 +19,7 @@
             }).then(function(rsp) {
                 if (rsp.ok) {
                     rsp.text().then((responseText) => {
-                        document.getElementById("side-panel").insertAdjacentHTML("beforeend", responseText);
+                        panel.insertAdjacentHTML("beforeend", responseText);
                         outline = document.getElementById("console-outline-body");
                         loading = false;
                         queue.forEach(handle);
