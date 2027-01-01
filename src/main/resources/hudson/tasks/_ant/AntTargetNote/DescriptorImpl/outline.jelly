@@ -25,13 +25,14 @@ THE SOFTWARE.
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:d="jelly:define" xmlns:l="/lib/layout" xmlns:t="/lib/hudson" xmlns:f="/lib/form" xmlns:i="jelly:fmt" xmlns:p="/lib/hudson/project">
   <l:ajax>
-    <table class='pane' id='console-outline'>
-      <tr>
-        <td class='pane-header'>${%Executed Ant Targets}</td>
-      </tr>
-      <tr>
-        <td id='console-outline-body' />
-      </tr>
-    </table>
+    <style>
+      #console-outline-body {
+        margin: 0;
+        padding-left: 1.25rem;
+      }
+    </style>
+    <l:card id="console-outline" title="${%Executed Ant Targets}">
+      <ul id="console-outline-body" />
+    </l:card>
   </l:ajax>
 </j:jelly>
